@@ -1,0 +1,28 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Тест на грязнульку</title>
+<style>
+body{margin:0;font-family:system-ui,sans-serif;background:linear-gradient(135deg,#ffd6e8,#d6e4ff);min-height:100vh;display:flex;align-items:center;justify-content:center;padding:16px;box-sizing:border-box}
+.card{background:#fff;border-radius:24px;padding:28px;max-width:480px;width:100%;box-shadow:0 10px 30px #0002;text-align:center}
+h1{margin-top:0}.cat{color:#e0568f;font-weight:700;text-transform:uppercase;font-size:13px;letter-spacing:1px}
+.q{font-size:21px;margin:18px 0 26px;min-height:90px}
+.bar{height:8px;background:#eee;border-radius:8px;overflow:hidden;margin-bottom:8px}.bar div{height:100%;background:#e0568f;width:0;transition:.3s}
+button{font-size:18px;border:0;border-radius:14px;padding:14px 34px;margin:6px;cursor:pointer;color:#fff;background:#e0568f}
+button.no{background:#6c7bd9}button:active{transform:scale(.96)}
+.big{font-size:60px;font-weight:800;color:#e0568f}.small{color:#666;font-size:14px}
+</style></head><body><div class="card" id="app"></div>
+<script>
+const Q=[{"c": "Еда", "q": "Ты любишь пробовать новую кухню, даже если не знаешь, что в ней внутри?"}, {"c": "Еда", "q": "Ты готова съесть пиццу руками прямо из коробки на первом свидании?"}, {"c": "Еда", "q": "Ты можешь доесть с чужой тарелки, если вкусно?"}, {"c": "Еда", "q": "Завтрак в постель — это романтика, а не крошки на простыне?"}, {"c": "Еда", "q": "Ты согласна, что сладкое — это отдельная food group?"}, {"c": "Еда", "q": "Ты готова делить один десерт на двоих без борьбы за последнюю ложку?"}, {"c": "Еда", "q": "Фастфуд после ночной прогулки — идеальный финал вечера?"}, {"c": "Свидания", "q": "Тебе больше нравится спонтанное свидание, чем запланированное за неделю?"}, {"c": "Свидания", "q": "Ты готова гулять под дождём без зонта ради хорошего момента?"}, {"c": "Свидания", "q": "Домашний вечер с фильмом лучше, чем ресторан?"}, {"c": "Свидания", "q": "Ты можешь первой написать парню после свидания?"}, {"c": "Свидания", "q": "Ты готова поехать на свидание в другой конец города?"}, {"c": "Свидания", "q": "Ты любишь активные свидания: каток, квесты, велосипеды?"}, {"c": "Свидания", "q": "Ты бы пошла на свидание в кроссовках, если там много ходьбы?"}, {"c": "Свидания", "q": "Ты считаешь, что на свидании можно быть собой с самого начала?"}, {"c": "Одежда", "q": "Ты можешь выйти в магазин в спортивках и без макияжа?"}, {"c": "Одежда", "q": "У тебя есть любимая толстовка, которую ты носишь слишком часто?"}, {"c": "Одежда", "q": "Ты можешь надеть одну и ту же вещь два дня подряд?"}, {"c": "Одежда", "q": "Ты любишь уютную одежду больше, чем красивую, но неудобную?"}, {"c": "Одежда", "q": "Ты готова одолжить парню свою футболку или худи?"}, {"c": "Быт", "q": "Ты можешь оставить кружку на столе до утра?"}, {"c": "Быт", "q": "Ты заправляешь кровать каждый день?"}, {"c": "Быт", "q": "Вещи на стуле — это нормальная система хранения?"}, {"c": "Быт", "q": "Ты можешь не разбирать сумку несколько дней после поездки?"}, {"c": "Быт", "q": "Тебя не раздражает небольшой беспорядок у партнёра?"}, {"c": "Характер", "q": "Ты смеёшься над собой, когда делаешь что-то нелепое?"}, {"c": "Характер", "q": "Ты можешь пропеть песню вслух, когда думаешь, что никто не слышит?"}, {"c": "Характер", "q": "Ты любишь ленивые выходные без планов?"}, {"c": "Характер", "q": "Ты можешь говорить с парнем обо всём без стеснения?"}, {"c": "Характер", "q": "Ты считаешь, что идеальных людей нет, и это нормально?"}];
+let i=0,yes=0,ans=[];
+const app=document.getElementById('app');
+function start(){i=0;yes=0;ans=[];app.innerHTML='<h1>🧼 Тест на грязнульку</h1><p>30 вопросов. Отвечай честно: да или нет.</p><button onclick="show()">Начать</button>'}
+function show(){if(i>=Q.length)return end();
+app.innerHTML=`<div class="bar"><div style="width:${i/Q.length*100}%"></div></div><div class="small">${i+1} / ${Q.length}</div><div class="cat">${Q[i].c}</div><div class="q">${Q[i].q}</div><button onclick="a(1)">Да</button><button class="no" onclick="a(0)">Нет</button>`}
+function a(v){ans.push(v);i++;show()}
+function end(){
+const dirtyIdx=[2,15,16,17,20,22,23];
+let score=0;ans.forEach((v,k)=>{if(v&&dirtyIdx.includes(k))score++});
+const p=Math.round(ans.reduce((s,x)=>s+x,0)/Q.length*100);
+const d=Math.round(score/dirtyIdx.length*100);
+let t=d<30?'Чистюля ✨':d<65?'Нормальная, слегка расслабленная 🙂':'Королева грязнулек 🐷';
+app.innerHTML=`<h1>Результат</h1><div class="big">${d}%</div><h2>${t}</h2><p class="small">Общий процент «да»: ${p}%. Покажи результат и обсудите ответы!</p><button onclick="start()">Пройти заново</button>`}
+start();
+</script></body></html>
